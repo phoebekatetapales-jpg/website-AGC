@@ -145,3 +145,12 @@ body{margin:0;background:#fff}
 .agc-enroll-page .done .home:hover{color:#8A6A2C}
 @media (max-width:1000px){.agc-enroll-page .layout{grid-template-columns:1fr}.agc-enroll-page .aside{position:static;order:-1}}
 @media (max-width:640px){.agc-enroll-page{padding:40px 0 72px}.agc-enroll-page .step{padding:22px 18px}.agc-enroll-page .opts,.agc-enroll-page .opts.three,.agc-enroll-page .f2{grid-template-columns:1fr}}
+/* Contract: must be opened before the agreement box can be ticked */
+.agc-enroll-page .contract{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#F9F7F2;border:1px solid #E6DCC8;border-left:5px solid #C59B4E;border-radius:16px;padding:18px 20px;margin-bottom:-8px}
+.agc-enroll-page .contract .txt{flex:1 1 260px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#33415C}
+.agc-enroll-page .contract .txt b{font-family:Montserrat,sans-serif;font-size:15px;color:#0B2545}
+.agc-enroll-page .contract .agc-btn{flex:none}
+.agc-enroll-page .agree+.agree{margin-top:-12px}
+.agc-enroll-page .agree input:disabled+span{opacity:.75}
+.agc-enroll-page .agree .hint{display:block;color:#8A6A2C;font-size:13px;margin-top:2px}
+.agc-enroll-page .agree.seen .hint{display:none}

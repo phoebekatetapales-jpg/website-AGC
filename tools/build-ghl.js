@@ -13,7 +13,7 @@ const fs = require('fs'), path = require('path');
 const SITE = process.env.AGC_SITE || 'https://agc-phi.vercel.app';
 const ROOT = path.resolve(__dirname, '..');
 const PAGES = { 'index.html': 'home', 'plans.html': 'plans', 'enroll.html': 'enroll', 'tutors.html': 'tutors',
-  'our-tutors.html': 'our-tutors', 'terms.html': 'terms', 'privacy.html': 'privacy' };
+  'our-tutors.html': 'our-tutors', 'terms.html': 'terms', 'privacy.html': 'privacy', 'contract.html': 'contract' };
 
 const abs = s => s.replace(/(href|src)="\/(css|js|images)\//g, `$1="${SITE}/$2/`);
 fs.mkdirSync(path.join(ROOT, 'ghl'), { recursive: true });
