@@ -83,6 +83,9 @@ function sync(){
 }
 form.addEventListener('change',sync);
 form.addEventListener('input',function(){err.hidden=true;});
+/* The contract box can only be ticked once the contract has been opened. */
+function unlockContract(){var c=form.elements.contract;c.disabled=false;c.closest('.agree').classList.add('seen');}
+form.addEventListener('click',function(e){var a=e.target.closest('a[href="/contract"]');if(a)unlockContract();});
 sync();
 
 /* ---- Enroll, then pay ----
@@ -108,6 +111,7 @@ function buildEnrollment(){
     package:plan.name,package_sessions:plan.kicker,package_price:plan.amount,
     program:program.name,subject:d.subject,notes:d.notes,
     enrollment_number:no,payment_link:PAY_LINKS[plan.id]||'',payment_status:'',
+    contract_agreed:'Yes - Educational Services Agreement AGC-ESA-2026-V2',contract_agreed_at:new Date().toISOString(),
     source:'Website enrollment form',submitted_at:new Date().toISOString()
   }};
 }
@@ -116,7 +120,7 @@ function mailFor(x){
     'Package: '+x.package+' ('+x.package_sessions+') — '+money(x.package_price),
     'Program: '+x.program+(x.subject?' ('+x.subject+')':''),'',
     'Parent / guardian: '+x.full_name,'Email: '+x.email,'Phone: '+x.phone,
-    'Student: '+x.student_name+' ('+x.student_grade+')'].concat(x.notes?['Goals / notes: '+x.notes]:[]);
+    'Student: '+x.student_name+' ('+x.student_grade+')','Contract: '+(x.contract_agreed||'')].concat(x.notes?['Goals / notes: '+x.notes]:[]);
   return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Enrollment '+x.enrollment_number+' — '+x.student_name)+'&body='+encodeURIComponent(lines.join('\n'));
 }
 // Sends the enrollment to GHL (or opens the email as a fallback) and shows the thank-you page.
@@ -144,8 +148,10 @@ function showDone(first,no,steps,greet){
 form.addEventListener('submit',function(e){
   e.preventDefault();
   var bad=Array.prototype.filter.call(form.elements,function(el){return el.willValidate&&!el.checkValidity();});
+  var ck=form.elements.contract;if(!ck.checked&&bad.indexOf(ck)<0)bad.push(ck);
   err.hidden=!bad.length;
-  if(bad.length){bad[0].focus();if(bad[0].type==='radio')bad[0].closest('.step').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  err.textContent=bad.length===1&&bad[0]===ck?(ck.disabled?'Please open and read the contract, then tick the box to agree.':'Please tick the box to agree to the contract.'):'Please fill in the required fields.';
+  if(bad.length){if(bad[0]===ck&&ck.disabled){var v=form.querySelector('.view-contract');v.focus();v.scrollIntoView({behavior:'smooth',block:'center'});return;}bad[0].focus();if(bad[0].type==='radio')bad[0].closest('.step').scrollIntoView({behavior:'smooth',block:'center'});return;}
   var p=buildEnrollment(),pay=PAY_LINKS[plan.id];
   if(!pay){complete(p.data,false);return;}                       // no checkout for this package: enroll now
   p.data.payment_status='Awaiting payment (sent to checkout)';
@@ -176,7 +182,7 @@ form.addEventListener('submit',function(e){
     var pl=document.getElementById('pl-'+p.plan),pr=document.getElementById('pr-'+p.program);
     if(!q.get('plan')&&pl)pl.checked=true;if(pr)pr.checked=true;sync();
     FIELDS.forEach(function(n){if(p.fields[n]&&form.elements[n])form.elements[n].value=p.fields[n];});
-    form.elements.agree.checked=true;sync();
+    unlockContract();form.elements.contract.checked=true;form.elements.agree.checked=true;sync();
   }
 })();
 
