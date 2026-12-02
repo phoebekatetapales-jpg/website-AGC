@@ -78,7 +78,7 @@
           <div class="txt"><b>Educational Services Agreement</b><span>Please read the enrollment contract before you enroll, including the 24-hour cancellation policy, payment terms and absence policy.</span></div>
           <a class="agc-btn agc-btn-navy view-contract" href="/contract" target="_blank" rel="noopener">View contract</a>
         </div>
-        <label class="agree"><input type="checkbox" name="contract" required disabled><span>I have read and agree to the <a href="/contract" target="_blank" rel="noopener">Educational Services Agreement</a>. <small class="hint">Open the contract first to tick this box.</small></span></label>
+        <label class="agree"><input type="checkbox" name="contract" required disabled><span>I have read and agree to the <a href="/contract" target="_blank" rel="noopener">Educational Services Agreement</a>. <small class="hint">Select “View contract” first to tick this box.</small></span></label>
         <label class="agree"><input type="checkbox" name="agree" required><span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
         <p class="err" role="alert" hidden>Please fill in the required fields.</p>
         <button type="submit" class="agc-btn agc-btn-gold submit">Continue to payment</button>
@@ -106,6 +106,22 @@
   </div>
   <div class="bottom"><div class="agc-wrap"><span>© 2026 AGC Tutorials LLC. All rights reserved.</span><span class="powered">Powered by: <a href="https://multiplytalents.io/" target="_blank" rel="noopener">Multiply Talents</a></span><b>Aspire. Grow. Conquer.</b></div></div>
 </footer>
+</div>
+
+<!-- ===== Contract side panel (opened by "View contract"; text loads from /contract) ===== -->
+<div class="agc agc-cpanel" hidden>
+  <div class="cp-backdrop" data-cp-close></div>
+  <div class="cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cpTitle" tabindex="-1">
+    <div class="cp-head">
+      <div><p class="cp-eyebrow">Enrollment contract</p><h2 id="cpTitle">Educational Services Agreement</h2></div>
+      <button type="button" class="cp-x" data-cp-close aria-label="Close contract">&times;</button>
+    </div>
+    <div class="cp-body"><p class="cp-msg">Loading the contract…</p></div>
+    <div class="cp-foot">
+      <button type="button" class="agc-btn agc-btn-gold cp-agree">I have read and agree</button>
+      <button type="button" class="agc-btn cp-close" data-cp-close>Close</button>
+    </div>
+  </div>
 </div>
 
 <script src="/js/enroll.js"></script>
