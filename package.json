@@ -1,0 +1,10 @@
+{
+  "name": "agc-website",
+  "private": true,
+  "description": "AGC Tutorials website (static HTML/CSS/JS, deployed by Vercel). No dependencies to install.",
+  "scripts": {
+    "dev": "node tools/preview.js",
+    "start": "node tools/preview.js",
+    "build:ghl": "node tools/build-ghl.js"
+  }
+}

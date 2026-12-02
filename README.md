@@ -28,6 +28,8 @@ tools/
   build-ghl.js    Rebuilds ghl/ from the pages
   preview.js      Local preview server
 Preview website.cmd   Double-click to start the local preview (Windows)
+package.json      `npm run dev` starts the local preview at http://localhost:8080
+                  `npm run build:ghl` rebuilds the ghl/ blocks
 vercel.json       Clean URLs (/plans instead of /plans.html)
 ```
 
