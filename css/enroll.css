@@ -154,3 +154,47 @@ body{margin:0;background:#fff}
 .agc-enroll-page .agree input:disabled+span{opacity:.75}
 .agc-enroll-page .agree .hint{display:block;color:#8A6A2C;font-size:13px;margin-top:2px}
 .agc-enroll-page .agree.seen .hint{display:none}
+/* Contract side panel: slides in from the right (bottom sheet on phones) */
+.agc-cpanel{position:fixed;inset:0;z-index:1000;display:flex;justify-content:flex-end}
+.agc-cpanel[hidden]{display:none}
+.agc-cpanel .cp-backdrop{position:absolute;inset:0;background:rgba(11,37,69,.55);animation:cpFade .25s both}
+.agc-cpanel .cp-sheet{position:relative;width:min(620px,100%);height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:-18px 0 48px rgba(11,37,69,.25);animation:cpIn .3s cubic-bezier(.2,.8,.2,1) both;outline:none}
+.agc-cpanel .cp-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:22px 26px;border-bottom:1px solid #E6DCC8;background:#F9F7F2}
+.agc-cpanel .cp-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2C}
+.agc-cpanel .cp-head h2{margin:4px 0 0;font-family:Montserrat,sans-serif;font-size:21px;font-weight:800;color:#0B2545;line-height:1.25}
+.agc-cpanel .cp-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #E6DCC8;background:#fff;color:#0B2545;font-size:24px;line-height:1;cursor:pointer}
+.agc-cpanel .cp-x:hover{background:#0B2545;color:#fff}
+.agc-cpanel .cp-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 26px 28px;font-size:15px;line-height:1.7;color:#33415C}
+.agc-cpanel .cp-msg{margin-top:20px}
+.agc-cpanel .cp-msg a{color:#8A6A2C;font-weight:700;text-decoration:underline}
+.agc-cpanel .intro{margin-top:16px;color:#3D4B66}
+.agc-cpanel .cp-body b{color:#0B2545}
+.agc-cpanel .cp-body a{color:#8A6A2C;font-weight:700}
+.agc-cpanel section{margin-top:28px}
+.agc-cpanel section h2{display:flex;gap:10px;align-items:baseline;margin:0;font-family:Montserrat,sans-serif;font-size:17px;font-weight:800;color:#0B2545;padding-bottom:10px;border-bottom:2px solid #E6DCC8}
+.agc-cpanel section h2 .n{flex:none;font-size:13px;color:#8A6A2C}
+.agc-cpanel section p,.agc-cpanel section ol{margin-top:12px}
+.agc-cpanel ol.list{padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:n}
+.agc-cpanel ol.list li{counter-increment:n;position:relative;padding:12px 14px 12px 50px;background:#F9F7F2;border:1px solid #E6DCC8;border-radius:12px}
+.agc-cpanel ol.list li::before{content:counter(n);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;background:#C59B4E;color:#0B2545;font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.agc-cpanel .notice{margin-top:28px;background:#0B2545;color:#DDE3EE;border-radius:14px;padding:20px 22px;border-left:5px solid #C59B4E}
+.agc-cpanel .notice h2{margin:0;font-family:Montserrat,sans-serif;color:#C59B4E;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.agc-cpanel .notice p{margin-top:8px;font-size:14px;font-weight:600}
+.agc-cpanel .contact{background:#F9F7F2;border:1px solid #E6DCC8;border-radius:14px;padding:20px 22px}
+.agc-cpanel .contact h2{border:0;padding:0}
+.agc-cpanel .contact dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.agc-cpanel .contact dt{font-weight:700;color:#0B2545}
+.agc-cpanel .contact dd{margin:0}
+.agc-cpanel .cp-foot{display:flex;gap:10px;flex-wrap:wrap;padding:16px 26px;border-top:1px solid #E6DCC8;background:#fff}
+.agc-cpanel .cp-foot .cp-agree{flex:1 1 220px}
+.agc-cpanel .cp-foot .cp-close{background:#fff;color:#0B2545;border:1.5px solid #0B2545}
+html.agc-cp-open{overflow:hidden}
+@keyframes cpIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes cpFade{from{opacity:0}to{opacity:1}}
+@media (max-width:640px){
+  .agc-cpanel{align-items:flex-end}
+  .agc-cpanel .cp-sheet{width:100%;height:92%;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(11,37,69,.25);animation-name:cpUp}
+  .agc-cpanel .cp-head,.agc-cpanel .cp-body,.agc-cpanel .cp-foot{padding-left:18px;padding-right:18px}
+  .agc-cpanel .cp-head{border-radius:20px 20px 0 0}
+}
+@keyframes cpUp{from{transform:translateY(100%)}to{transform:none}}

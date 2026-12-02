@@ -4,6 +4,7 @@
 /* Image folder, found next to this script, so it works on Vercel and when loaded from a GHL page. */
 var AGC_IMG=new URL('../images/',document.currentScript.src).href;
 var AGC_LOGO=AGC_IMG+'logo.jpg';
+var CONTRACT_URL=new URL('../contract',document.currentScript.src).href;
 (function(){
 document.querySelectorAll('.agc-site [data-agc-img="logo"]').forEach(function(img){img.src=AGC_LOGO;});
 var nav=document.querySelector('.agc-site .agc-nav');
@@ -85,7 +86,33 @@ form.addEventListener('change',sync);
 form.addEventListener('input',function(){err.hidden=true;});
 /* The contract box can only be ticked once the contract has been opened. */
 function unlockContract(){var c=form.elements.contract;c.disabled=false;c.closest('.agree').classList.add('seen');}
-form.addEventListener('click',function(e){var a=e.target.closest('a[href="/contract"]');if(a)unlockContract();});
+/* "View contract" opens the contract in a side panel instead of a new tab.
+   The text is loaded from the /contract page (same site on Vercel; cross-site from GHL, allowed in vercel.json).
+   If it can't load, the panel offers to open the contract in a new tab. */
+var cpanel=document.querySelector('.agc-cpanel'),cpBody=cpanel.querySelector('.cp-body'),cpSheet=cpanel.querySelector('.cp-sheet'),cpLoaded=false,cpReturn=null;
+function loadContract(){
+  if(cpLoaded)return;cpLoaded=true;
+  fetch(CONTRACT_URL).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
+    var doc=new DOMParser().parseFromString(html,'text/html').querySelector('article.doc');if(!doc)throw 0;
+    cpBody.innerHTML=doc.innerHTML;cpBody.scrollTop=0;
+  }).catch(function(){
+    cpLoaded=false;
+    cpBody.innerHTML='<p class="cp-msg">The contract couldn’t load here. <a href="'+CONTRACT_URL+'" target="_blank" rel="noopener">Open the contract in a new tab</a>, then come back to agree.</p>';
+  });
+}
+function openContract(from){
+  cpReturn=from||null;unlockContract();loadContract();
+  cpanel.hidden=false;document.documentElement.classList.add('agc-cp-open');cpSheet.focus();
+}
+function closeContract(){
+  cpanel.hidden=true;document.documentElement.classList.remove('agc-cp-open');if(cpReturn)cpReturn.focus();
+}
+form.addEventListener('click',function(e){var a=e.target.closest('a[href="/contract"]');if(a){e.preventDefault();openContract(a);}});
+cpanel.addEventListener('click',function(e){if(e.target.closest('[data-cp-close]'))closeContract();});
+cpanel.querySelector('.cp-agree').addEventListener('click',function(){
+  form.elements.contract.checked=true;err.hidden=true;closeContract();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cpanel.hidden)closeContract();});
 sync();
 
 /* ---- Enroll, then pay ----
