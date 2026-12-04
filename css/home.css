@@ -308,3 +308,9 @@ body{margin:0}
 .agc-nav .agc-dd-list a::after{display:none}
 .agc-nav .agc-mobile .agc-m-group{padding:14px 0 6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2C}
 .agc-nav .agc-mobile a.agc-m-sub{padding-left:16px}
+/* Hero label changes with the photo's program */
+.agc-hero .badge1 .ic,.agc-hero .badge1 .txt{transition:opacity .22s ease,transform .22s ease}
+.agc-hero .badge1.swap .ic,.agc-hero .badge1.swap .txt{opacity:0;transform:translateY(4px)}
+.agc-hero .badge1{max-width:320px}
+.agc-hero .badge1 small{display:block}
+@media (max-width:768px){.agc-hero .badge1{max-width:260px}}
