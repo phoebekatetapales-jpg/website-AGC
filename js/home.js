@@ -107,6 +107,23 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
 (function(){
   var box=document.querySelector('.agc-hero .slides');if(!box)return;
   var imgs=box.querySelectorAll('img'),dots=box.querySelector('.dots'),cur=0,timer=null,hold=false;
+  /* The label on the photo shows the program in the current photo (data-program on each image). */
+  var ICON=function(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C59B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';};
+  var PROGRAMS={
+    core:{t:'AGC Core Tutoring',s:'In-person Specialized Tutoring',ic:ICON('<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/>')},
+    anywhere:{t:'AGC Anywhere',s:'Interactive virtual tutoring',ic:ICON('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>')},
+    ascent:{t:'AGC Ascent Coaching',s:'Executive functioning mentorship',ic:ICON('<path d="M3 20h4v-4h4v-4h4V8h4"/><path d="M17 4h4v4"/>')}
+  };
+  var badge=document.querySelector('.agc-hero .badge1'),shown='anywhere',swap=null;
+  function label(key){
+    var p=PROGRAMS[key];if(!badge||!p||key===shown)return;shown=key;clearTimeout(swap);
+    badge.classList.add('swap');
+    swap=setTimeout(function(){
+      badge.querySelector('.ic').innerHTML=p.ic;
+      badge.querySelector('.txt').innerHTML='<b>'+p.t+'</b><small>'+p.s+'</small>';
+      badge.classList.remove('swap');
+    },reduce?0:220);
+  }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   imgs.forEach(function(im,i){
     var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show photo '+(i+1)+' of '+imgs.length);
@@ -116,6 +133,7 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
     cur=(n+imgs.length)%imgs.length;
     imgs.forEach(function(im,i){im.classList.toggle('on',i===cur);if(i===cur)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true');});
     dots.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
+    label(imgs[cur].getAttribute('data-program'));
     start();
   }
   function start(){clearInterval(timer);if(!reduce&&!hold)timer=setInterval(function(){go(cur+1);},5000);}
