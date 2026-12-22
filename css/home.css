@@ -314,3 +314,5 @@ body{margin:0}
 .agc-hero .badge1{max-width:320px}
 .agc-hero .badge1 small{display:block}
 @media (max-width:768px){.agc-hero .badge1{max-width:260px}}
+.agc-pricing .badge{white-space:normal;max-width:150px;text-align:center;line-height:1.35}
+@media (max-width:480px){.agc-pricing .plan .head{flex-direction:column-reverse;align-items:flex-start;gap:10px}.agc-pricing .badge{max-width:none;white-space:nowrap}}
