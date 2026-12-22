@@ -70,7 +70,7 @@ var PLANS=[
  {id:'momentum',kicker:'16 sessions',name:'Momentum Growth Pack',amount:1360,price:'$1,360',note:'package',rate:'$85 / session',save:'Save $240',desc:'Steady improvement over a quarter or marking period — tackling coursework while building organization and study habits.'},
  {id:'ascent',kicker:'32 sessions',name:'Ascent Progress Pack',amount:2560,price:'$2,560',note:'package',rate:'$80 / session',save:'Save $640',desc:'Sustained mid-term guidance across multiple subjects or specialized executive functioning coaching over several months.'},
  {id:'semester',kicker:'48 sessions',name:'Semester Conquer Pass',amount:3600,price:'$3,600',note:'package',rate:'$75 / session',save:'Save $1,200',desc:'Comprehensive, term-long support with a dedicated mentor through major projects, exams, and daily coursework.'},
- {id:'apex',kicker:'72 sessions · full year',name:'Apex Scholar Elite',amount:5040,price:'$5,040',note:'package',rate:'$70 / session',save:'Save $2,160',desc:'Our most exclusive offering: full academic-year coverage, our lowest hourly rate, and top-priority coach matching.',dark:true,badge:'Best value'}
+ {id:'apex',kicker:'72 sessions · full year',name:'Apex Scholar Elite',amount:5040,price:'$5,040',note:'package',rate:'$70 / session',save:'Save $2,160',desc:'Our most exclusive offering: full academic-year coverage, our lowest hourly rate, and top-priority coach matching.',dark:true,badge:'Preferred by most Parents'}
 ];
 var root=document.querySelector('.agc-pricing'),list=root.querySelector('.plans');
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
