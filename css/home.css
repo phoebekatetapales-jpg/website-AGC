@@ -313,7 +313,10 @@ body{margin:0}
 .agc-hero .badge1.swap .ic,.agc-hero .badge1.swap .txt{opacity:0;transform:translateY(4px)}
 .agc-pricing .badge{white-space:normal;max-width:150px;text-align:center;line-height:1.35}
 @media (max-width:480px){.agc-pricing .plan .head{flex-direction:column-reverse;align-items:flex-start;gap:10px}.agc-pricing .badge{max-width:none;white-space:nowrap}}
-/* White hero label: one fact per photo; facts are longer, so give it room */
-.agc-hero .badge1{max-width:340px;align-items:flex-start}
-.agc-hero .badge1 small{display:block;margin-top:2px}
-@media (max-width:768px){.agc-hero .badge1{max-width:270px}}
+/* Hero facts: blue label = headline, white label = description; both change with the photo */
+.agc-hero .badge1{max-width:330px}
+.agc-hero .badge1 b{font-weight:700;font-size:14px;line-height:1.4}
+.agc-hero .badge2 .txt{transition:opacity .22s ease,transform .22s ease}
+.agc-hero .badge2.swap .txt{opacity:0;transform:translateY(4px)}
+.agc-hero .badge2 b{font-size:22px;white-space:nowrap}
+@media (max-width:768px){.agc-hero .badge1{max-width:250px}.agc-hero .badge1 b{font-size:13px}.agc-hero .badge2 b{font-size:18px}}

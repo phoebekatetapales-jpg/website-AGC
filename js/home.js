@@ -107,7 +107,7 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
 (function(){
   var box=document.querySelector('.agc-hero .slides');if(!box)return;
   var imgs=box.querySelectorAll('img'),dots=box.querySelector('.dots'),cur=0,timer=null,hold=false;
-  /* The white label at the bottom of the photo shows one fact per photo, in photo order. */
+  /* One fact per photo, in photo order: the blue label shows the headline (t), the white label the description (s). */
   var ICON=function(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C59B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';};
   var FACTS=[
     {t:'10+ Years',s:'Special Education &amp; K–12 Instructional Experience',ic:ICON('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>')},
@@ -115,14 +115,15 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
     {t:'3 Programs',s:'AGC Core (In-Person), AGC Anywhere (Virtual) &amp; AGC Ascent Coaching',ic:ICON('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>')},
     {t:'7 Days a Week',s:'Flexible Scheduling <span style="white-space:nowrap">(8:00 AM – 8:00 PM)</span>',ic:ICON('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 14v3l2 1"/>')}
   ];
-  var badge=document.querySelector('.agc-hero .badge1'),shown=0,swap=null;
+  var badge=document.querySelector('.agc-hero .badge1'),head=document.querySelector('.agc-hero .badge2'),shown=0,swap=null;
   function label(i){
     var f=FACTS[i%FACTS.length];if(!badge||!f||i===shown)return;shown=i;clearTimeout(swap);
-    badge.classList.add('swap');
+    badge.classList.add('swap');if(head)head.classList.add('swap');
     swap=setTimeout(function(){
       badge.querySelector('.ic').innerHTML=f.ic;
-      badge.querySelector('.txt').innerHTML='<b>'+f.t+'</b><small>'+f.s+'</small>';
-      badge.classList.remove('swap');
+      badge.querySelector('.txt').innerHTML='<b>'+f.s+'</b>';
+      if(head)head.querySelector('.txt').innerHTML='<b>'+f.t+'</b>';
+      badge.classList.remove('swap');if(head)head.classList.remove('swap');
     },reduce?0:220);
   }
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
