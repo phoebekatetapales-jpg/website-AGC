@@ -115,6 +115,19 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
     ascent:{t:'AGC Ascent Coaching',s:'Executive functioning mentorship',ic:ICON('<path d="M3 20h4v-4h4v-4h4V8h4"/><path d="M17 4h4v4"/>')}
   };
   var badge=document.querySelector('.agc-hero .badge1'),shown='anywhere',swap=null;
+  /* The dark label shows one fact per photo, in photo order. */
+  var FACTS=[
+    ['10+ Years','Special Education &amp; K–12 Instructional Experience'],
+    ['All Grade Levels','Documented Student Growth in Reading &amp; Math'],
+    ['3 Programs','AGC Core (In-Person), AGC Anywhere (Virtual) &amp; AGC Ascent Coaching'],
+    ['7 Days a Week','Flexible Scheduling <span style="white-space:nowrap">(8:00 AM – 8:00 PM)</span>']
+  ];
+  var fact=document.querySelector('.agc-hero .badge2'),factShown=0,factSwap=null;
+  function showFact(i){
+    var f=FACTS[i%FACTS.length];if(!fact||!f||i===factShown)return;factShown=i;clearTimeout(factSwap);
+    fact.classList.add('swap');
+    factSwap=setTimeout(function(){fact.querySelector('.txt').innerHTML='<b>'+f[0]+'</b><small>'+f[1]+'</small>';fact.classList.remove('swap');},reduce?0:220);
+  }
   function label(key){
     var p=PROGRAMS[key];if(!badge||!p||key===shown)return;shown=key;clearTimeout(swap);
     badge.classList.add('swap');
@@ -133,7 +146,7 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
     cur=(n+imgs.length)%imgs.length;
     imgs.forEach(function(im,i){im.classList.toggle('on',i===cur);if(i===cur)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true');});
     dots.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
-    label(imgs[cur].getAttribute('data-program'));
+    label(imgs[cur].getAttribute('data-program'));showFact(cur);
     start();
   }
   function start(){clearInterval(timer);if(!reduce&&!hold)timer=setInterval(function(){go(cur+1);},5000);}
