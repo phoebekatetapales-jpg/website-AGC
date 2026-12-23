@@ -308,17 +308,12 @@ body{margin:0}
 .agc-nav .agc-dd-list a::after{display:none}
 .agc-nav .agc-mobile .agc-m-group{padding:14px 0 6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2C}
 .agc-nav .agc-mobile a.agc-m-sub{padding-left:16px}
-/* Hero label changes with the photo's program */
+/* White hero label fades as it changes with the photo */
 .agc-hero .badge1 .ic,.agc-hero .badge1 .txt{transition:opacity .22s ease,transform .22s ease}
 .agc-hero .badge1.swap .ic,.agc-hero .badge1.swap .txt{opacity:0;transform:translateY(4px)}
-.agc-hero .badge1{max-width:320px}
-.agc-hero .badge1 small{display:block}
-@media (max-width:768px){.agc-hero .badge1{max-width:260px}}
 .agc-pricing .badge{white-space:normal;max-width:150px;text-align:center;line-height:1.35}
 @media (max-width:480px){.agc-pricing .plan .head{flex-direction:column-reverse;align-items:flex-start;gap:10px}.agc-pricing .badge{max-width:none;white-space:nowrap}}
-/* Dark hero label: one fact per photo */
-.agc-hero .badge2{max-width:250px}
-.agc-hero .badge2 small{display:block;margin-top:6px;line-height:1.4}
-.agc-hero .badge2 .txt{transition:opacity .22s ease,transform .22s ease}
-.agc-hero .badge2.swap .txt{opacity:0;transform:translateY(4px)}
-@media (max-width:768px){.agc-hero .badge2{max-width:172px;padding:9px 12px}.agc-hero .badge2 b{font-size:18px}.agc-hero .badge2 small{font-size:11px;margin-top:4px;line-height:1.35}}
+/* White hero label: one fact per photo; facts are longer, so give it room */
+.agc-hero .badge1{max-width:340px;align-items:flex-start}
+.agc-hero .badge1 small{display:block;margin-top:2px}
+@media (max-width:768px){.agc-hero .badge1{max-width:270px}}

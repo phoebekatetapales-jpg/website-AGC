@@ -107,33 +107,21 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
 (function(){
   var box=document.querySelector('.agc-hero .slides');if(!box)return;
   var imgs=box.querySelectorAll('img'),dots=box.querySelector('.dots'),cur=0,timer=null,hold=false;
-  /* The label on the photo shows the program in the current photo (data-program on each image). */
+  /* The white label at the bottom of the photo shows one fact per photo, in photo order. */
   var ICON=function(d){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C59B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';};
-  var PROGRAMS={
-    core:{t:'AGC Core Tutoring',s:'In-person Specialized Tutoring',ic:ICON('<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/>')},
-    anywhere:{t:'AGC Anywhere',s:'Interactive virtual tutoring',ic:ICON('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>')},
-    ascent:{t:'AGC Ascent Coaching',s:'Executive functioning mentorship',ic:ICON('<path d="M3 20h4v-4h4v-4h4V8h4"/><path d="M17 4h4v4"/>')}
-  };
-  var badge=document.querySelector('.agc-hero .badge1'),shown='anywhere',swap=null;
-  /* The dark label shows one fact per photo, in photo order. */
   var FACTS=[
-    ['10+ Years','Special Education &amp; K–12 Instructional Experience'],
-    ['All Grade Levels','Documented Student Growth in Reading &amp; Math'],
-    ['3 Programs','AGC Core (In-Person), AGC Anywhere (Virtual) &amp; AGC Ascent Coaching'],
-    ['7 Days a Week','Flexible Scheduling <span style="white-space:nowrap">(8:00 AM – 8:00 PM)</span>']
+    {t:'10+ Years',s:'Special Education &amp; K–12 Instructional Experience',ic:ICON('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>')},
+    {t:'All Grade Levels',s:'Documented Student Growth in Reading &amp; Math',ic:ICON('<path d="M3 20h18"/><path d="M5 16l5-5 4 4 6-7"/><path d="M15 8h5v5"/>')},
+    {t:'3 Programs',s:'AGC Core (In-Person), AGC Anywhere (Virtual) &amp; AGC Ascent Coaching',ic:ICON('<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>')},
+    {t:'7 Days a Week',s:'Flexible Scheduling <span style="white-space:nowrap">(8:00 AM – 8:00 PM)</span>',ic:ICON('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 14v3l2 1"/>')}
   ];
-  var fact=document.querySelector('.agc-hero .badge2'),factShown=0,factSwap=null;
-  function showFact(i){
-    var f=FACTS[i%FACTS.length];if(!fact||!f||i===factShown)return;factShown=i;clearTimeout(factSwap);
-    fact.classList.add('swap');
-    factSwap=setTimeout(function(){fact.querySelector('.txt').innerHTML='<b>'+f[0]+'</b><small>'+f[1]+'</small>';fact.classList.remove('swap');},reduce?0:220);
-  }
-  function label(key){
-    var p=PROGRAMS[key];if(!badge||!p||key===shown)return;shown=key;clearTimeout(swap);
+  var badge=document.querySelector('.agc-hero .badge1'),shown=0,swap=null;
+  function label(i){
+    var f=FACTS[i%FACTS.length];if(!badge||!f||i===shown)return;shown=i;clearTimeout(swap);
     badge.classList.add('swap');
     swap=setTimeout(function(){
-      badge.querySelector('.ic').innerHTML=p.ic;
-      badge.querySelector('.txt').innerHTML='<b>'+p.t+'</b><small>'+p.s+'</small>';
+      badge.querySelector('.ic').innerHTML=f.ic;
+      badge.querySelector('.txt').innerHTML='<b>'+f.t+'</b><small>'+f.s+'</small>';
       badge.classList.remove('swap');
     },reduce?0:220);
   }
@@ -146,7 +134,7 @@ document.querySelectorAll('.agc-pricing .plan[data-plan]').forEach(function(card
     cur=(n+imgs.length)%imgs.length;
     imgs.forEach(function(im,i){im.classList.toggle('on',i===cur);if(i===cur)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true');});
     dots.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',i===cur?'true':'false');});
-    label(imgs[cur].getAttribute('data-program'));showFact(cur);
+    label(cur);
     start();
   }
   function start(){clearInterval(timer);if(!reduce&&!hold)timer=setInterval(function(){go(cur+1);},5000);}
