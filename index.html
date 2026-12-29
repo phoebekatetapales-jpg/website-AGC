@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- AGC Tutorials — Homepage: hero, programs, subjects, plans, founder, FAQ and contact.
-     Styles: css/shared.css + css/home.css + css/footer.css · Script: js/home.js
+     Styles: css/shared.css + css/home.css + css/footer.css · Script: js/home.js + js/consult.js
      For GoHighLevel, paste ghl/home.html instead (run: node tools/build-ghl.js). -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,7 +29,7 @@
         <span class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C59B4E" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Serving families across Virginia · In-person &amp; virtual</span>
       </div>
       <div class="agc-top-r">
-        <a class="gold" href="#contact">Book a Consultation</a>
+        <a class="gold" href="#contact" data-consult>Book a Consultation</a>
       </div>
     </div>
   </div>
@@ -225,7 +225,7 @@
         <p>Schedule an initial consultation and we’ll match your child with the right educator and plan.</p>
       </div>
       <div class="btns">
-        <a class="agc-btn agc-btn-gold" href="mailto:rconcepcion@agctutorials.com">Book a Consultation</a>
+        <a class="agc-btn agc-btn-gold" href="mailto:rconcepcion@agctutorials.com" data-consult>Book a Consultation</a>
         <a class="agc-btn agc-btn-outline-light" href="#pricing">See Pricing</a>
       </div>
     </div>
@@ -247,6 +247,7 @@
 </footer>
 </div>
 
+<script src="/js/consult.js"></script>
 <script src="/js/home.js"></script>
 </body>
 </html>
