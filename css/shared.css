@@ -13,3 +13,28 @@ html{scroll-behavior:smooth}
 .agc .agc-btn:hover{filter:brightness(1.08)}
 .agc .agc-btn-navy{background:#0B2545;color:#fff}
 .agc-nav .agc-logo img{height:58px;width:auto;border-radius:6px}
+/* ===== "Book a Consultation" pop-up (js/consult.js) ===== */
+.agc-consult{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px}
+.agc-consult[hidden]{display:none}
+.agc-consult .cs-backdrop{position:absolute;inset:0;background:rgba(11,37,69,.6);opacity:0;transition:opacity .25s}
+.agc-consult .cs-box{position:relative;width:min(900px,100%);height:min(780px,calc(100vh - 48px));background:#fff;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(11,37,69,.35);outline:none;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.agc-consult.cs-in .cs-backdrop{opacity:1}
+.agc-consult.cs-in .cs-box{opacity:1;transform:none}
+.agc-consult .cs-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;background:#F9F7F2;border-bottom:1px solid #E6DCC8}
+.agc-consult .cs-eyebrow{margin:0;font-family:Nunito Sans,sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6A2C}
+.agc-consult h2{margin:2px 0 0;font-family:Montserrat,sans-serif;font-size:21px;font-weight:800;color:#0B2545}
+.agc-consult .cs-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #E6DCC8;background:#fff;color:#0B2545;font-size:24px;line-height:1;cursor:pointer}
+.agc-consult .cs-x:hover{background:#0B2545;color:#fff}
+.agc-consult .cs-body{position:relative;flex:1;background:#fff}
+.agc-consult .cs-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.agc-consult .cs-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-family:Nunito Sans,sans-serif;color:#4A5672}
+.agc-consult.cs-ready .cs-loading{display:none}
+.agc-consult .cs-foot{padding:10px 24px;border-top:1px solid #E6DCC8;font-family:Nunito Sans,sans-serif;font-size:13px;color:#4A5672;text-align:center}
+.agc-consult .cs-foot a{color:#8A6A2C;font-weight:700;text-decoration:underline}
+html.agc-cs-open{overflow:hidden}
+@media (max-width:640px){
+  .agc-consult{padding:0;align-items:flex-end}
+  .agc-consult .cs-box{width:100%;height:94vh;height:94dvh;border-radius:20px 20px 0 0;transform:translateY(40px)}
+  .agc-consult .cs-head{padding:14px 18px}
+}
+@media (prefers-reduced-motion:reduce){.agc-consult .cs-box,.agc-consult .cs-backdrop{transition:none}}
